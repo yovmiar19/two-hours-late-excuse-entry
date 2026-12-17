@@ -31,6 +31,11 @@ def main() -> None:
     assert len(words) <= MAX_WORDS, f"too many words: {len(words)}"
     assert MIN_CHARS <= len(TEXT) <= MAX_CHARS, f"bad length: {len(TEXT)}"
     assert TEXT.strip(), "text must not be only whitespace"
+    # One-line gate: no newlines, no double spaces, no edge padding,
+    # so the written file is exactly the single message line.
+    assert "\n" not in TEXT and "\r" not in TEXT, "text must be one line"
+    assert "  " not in TEXT, "text must not contain double spaces"
+    assert TEXT == TEXT.strip(), "text must not have leading/trailing space"
     # Must encode cleanly as UTF-8 for the gate.
     TEXT.encode("utf-8")
 
